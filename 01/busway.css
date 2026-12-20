@@ -1,0 +1,138 @@
+/* The window and route strip share one animation clock in transport.js. */
+#view.bus .passing img {
+ animation:none!important;
+ transition:none;
+ transform:scale(1.12);
+ transform-origin:center;
+ backface-visibility:hidden;
+ will-change:transform,opacity
+}
+#view.bus .passing:after {
+ background:linear-gradient(22deg,#031d25a8,transparent 56%),linear-gradient(116deg,transparent 65%,#fff1 65.5%,transparent 84%);
+ box-shadow:inset 0 0 26px #17282761
+}
+#view.bus .rail {
+ background:#fffdf7;
+ padding:15px var(--pad) max(14px,env(safe-area-inset-bottom));
+ --past:#598682;--now:#b94720;--up:#104e50;--path:#acc7bf;
+ --step:14.2857142857%;--pointer:35.7142857143%;
+ box-shadow:0 -3px 24px #2a190f15
+}
+.bus .rail .routeHeader {float:none;gap:16px}
+.bus .rail .controls {gap:8px;flex-shrink:0}
+.bus .rail .controls button {font-size:1rem;gap:7px;justify-content:center;min-height:43px;padding:9px 15px;line-height:1.4}
+.bus .controls .allStops {border:1px solid #c1d3cf}
+.bus .controls .off .busOffName {margin-right:-.18em}
+.bus .busTrack {
+ position:relative;overflow:hidden;overflow:clip;height:81px;margin:5px 0 0;
+ isolation:isolate;
+ mask-image:linear-gradient(90deg,transparent,#000 1.75%,#000 98.25%,transparent);
+}
+.bus .busLine {
+ position:absolute;inset:36px 0 auto;height:4px;border-radius:3px;
+ background:linear-gradient(to right,var(--past) 0 var(--pointer),var(--path) var(--pointer) 100%)
+}
+.bus .busNodes {
+ width:var(--step);height:100%;position:absolute;top:0;left:calc(var(--pointer) - var(--step)*.5);
+ will-change:transform
+}
+.bus .busNodes button {
+ position:absolute;width:100%;top:24px;bottom:0;display:flex;align-items:center;flex-direction:column;
+ padding-top:7px;gap:10px;white-space:nowrap;font-size:clamp(.97rem,1.17vw,1.18rem);
+ line-height:1.5;color:#204c50;outline-offset:-2px
+}
+.bus .busNodes i {
+ display:block;width:14px;height:14px;border-radius:50%;
+ background:#fffdf7;border:3px solid #658d87;box-shadow:0 0 0 2px #fffdf7;
+ transition:background .22s,border-color .22s
+}
+.bus .busNodes [data-side=past] {color:#486764}
+.bus .busNodes [data-side=past] i {background:#68938c;border-color:#68938c}
+.bus .busNodes button.onWay {color:var(--up);font-weight:700}
+.bus .busNodes button.onWay i {border-color:var(--up)}
+.bus .busNodes .target,
+.bus .busNodes [data-side=now] {font-weight:700;color:var(--now)}
+.bus .busNodes button.target i {background:#ffce6e;border-color:#b46517;box-shadow:0 0 0 3px #fffdf7,0 0 0 5px #f0ba54}
+.bus .busNodes button[data-side=now] i {border-color:#b84821;background:#e7622a}
+.bus .busNodes button:hover i,.bus .busNodes button:focus-visible i{background:#f6b73d;border-color:#835821}
+.bus .busNodes button:hover span {text-decoration:underline;text-underline-offset:.25em}
+.bus .busCar {
+ position:absolute;left:var(--pointer);width:42px;height:30px;transform:translateX(-50%);top:1px;
+ pointer-events:none;filter:drop-shadow(0 2px 2px #12383819)
+}
+.bus .busCar *{vector-effect:non-scaling-stroke}
+.bus .busReadout {
+ display:flex;justify-content:center;align-items:center;min-height:26px;
+ font-size:.92rem;line-height:1.5;letter-spacing:-.018em;color:#456462;gap:12px
+}
+.bus .legState {color:#175854;display:flex;align-items:center;font-weight:700;white-space:nowrap;gap:12px}
+.bus .legState:after {content:'';width:1px;height:.86em;background:#aec4bf}
+.bus .legInfo {text-wrap:balance}
+#sheet.busSheet {width:min(940px,94vw)}
+.busPicker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 19px;padding:28px}
+.busPicker button {
+ text-align:left;position:relative;display:grid;gap:8px;
+ font-size:1rem;font-weight:700;line-height:1.48;color:#17474a
+}
+.busPicker img {width:100%;aspect-ratio:1.72;object-fit:cover;border-radius:7px}
+.busPicker button[aria-current] img {outline:3px solid #196c64;outline-offset:2px}
+.busPicker button:hover img{filter:brightness(.85)}
+.busPicker b {position:absolute;right:7px;top:7px;background:#ffdc8a;color:#302a1d;border-radius:4px;padding:3px 8px;font-size:.84rem}
+@media(max-width:920px){
+ .bus .rail .routeHeader{gap:10px}
+ .bus .rail .number{font-size:1rem;gap:8px}
+ .bus .rail .controls button{font-size:.93rem;padding:8px 11px}
+ .bus .rail .controls{gap:5px}
+ .bus .busNodes button {font-size:.935rem}
+ .busPicker{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ #view.bus .rail {
+  padding:12px 0 max(15px,env(safe-area-inset-bottom));
+  --step:16.6666666667%;--pointer:41.6666666667%;
+ }
+ .bus .rail .number,.bus.waiting .rail .number{display:none}
+ .bus .rail .routeHeader{padding:0 4vw;justify-content:center}
+ .bus .rail .controls,.bus.waiting .rail .controls{width:100%;gap:4px;justify-content:space-between}
+ .bus .rail .controls button,.bus.waiting .rail .controls button{
+   padding:8px 13px;gap:6px;font-size:.94rem;white-space:nowrap
+ }
+ .bus .busTrack {height:79px}
+ .bus .busNodes button {font-size:.92rem}
+ .bus .busNodes i {box-shadow:0 0 0 1px #fffdf7}
+ .bus .busReadout {font-size:.89rem;gap:8px;padding:0 9px;text-align:center}
+ .bus .legState {gap:8px}
+ .bus .busCar {width:38px}
+ .bus .busCar *{vector-effect:none}
+ .busPicker {gap:21px 14px;padding:19px}
+}
+@media(max-width:578px){
+ #view.bus .rail{--step:20%;--pointer:30%}
+ .bus .rail .controls button,.bus.waiting .rail .controls button {padding:8px 11px;font-size:.9rem;gap:5px}
+ .bus .rail .controls .busOffName{display:none}
+ .bus .busTrack {mask-image:linear-gradient(90deg,transparent,#000 1%,#000 99%,transparent)}
+ .busPicker {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ .busPicker button{font-size:.93rem}
+}
+@media(max-width:449px){
+ #view.bus .rail{--step:25%;--pointer:37.5%}
+ .bus .rail .controls button,.bus.waiting .rail .controls button {padding:8px 9px;font-size:.9rem}
+ .bus .rail .controls button .i{width:17px}
+}
+@media(max-width:380px){
+ .bus .rail .routeHeader{padding:0 3vw}
+ .bus .rail .controls button,.bus.waiting .rail .controls button{padding:7px 8px;font-size:.88rem}
+ .bus .rail .controls .allStops .i,.bus .rail .controls .off .i{display:none}
+ .bus .busNodes button {font-size:.88rem;letter-spacing:-.04em}
+}
+@media(max-height:540px){
+ #view.bus .rail{padding:5px max(0px,2vw) max(3px,env(safe-area-inset-bottom))}
+ .bus .rail .routeHeader{padding:0 1.5vw}
+ .bus .rail .controls button,.bus.waiting .rail .controls button{min-height:34px;padding:6px 10px;font-size:.875rem}
+ .bus .busTrack{margin-top:0;height:62px}
+ .bus .busLine{top:26px}
+ .bus .busNodes button{gap:4px;top:14px;font-size:.88rem}
+ .bus .busCar{width:30px;height:22px}
+ .bus .busCar *{vector-effect:none}
+ .bus .busReadout{display:none}
+}

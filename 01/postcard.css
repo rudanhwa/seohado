@@ -1,0 +1,133 @@
+@font-face{font-family:Holiday;src:url(assets/post/Caveat_400Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Ink;src:url(assets/post/Letter.woff2) format("woff2");font-display:swap}
+.startMail{display:flex;align-items:center;gap:7px;background:#14565b;color:white;padding:9px 16px;border-radius:30px;font-size:.96rem}
+.titleRow h3 small{margin-left:5px;font-weight:400}
+#sheet.postal{--shell:clamp(12px,2vw,32px);width:fit-content;max-width:100vw;height:fit-content;max-height:100dvh;overflow-x:hidden;padding:12px var(--shell);background:none;color:#fffdf5;border:0;box-shadow:none;scrollbar-width:none}
+#sheet.postal::backdrop{background:radial-gradient(ellipse at 46% 41%,#0c3745b0,#021d29dc 77%),#0b343a61;backdrop-filter:blur(14px)}
+#sheet.postal .sheetTop{display:none}
+.postal:focus{outline:none}
+.mailRoom{--space:clamp(14px,2.7vh,34px);--card:min(962px,calc(100vw - 2 * var(--shell) - 4px),max(525px,calc((100dvh - 232px)*1.5)));--slate:#163f44;max-width:100%;padding-top:env(safe-area-inset-top)}
+.mailBar,.mailTray,.mailMeta,.mailActions,.mailRoom button,.mailSelect,.mailWhere,.messageTop,.messageBase,.panelHeading,.mailMenu button{display:flex;align-items:center}
+.mailBar{position:relative;justify-content:space-between;height:50px;margin-bottom:var(--space)}
+.mailBar button,.mailTray button,.mailSelect{font-size:1rem;line-height:1.2;min-height:44px;gap:8px;justify-content:center;border-radius:40px;white-space:nowrap}
+.mailRoom button{transition:background .2s,color .2s}
+.mailRoom .i{width:21px;height:21px}
+.mailBar .backBook{gap:9px;padding:0 14px 0 4px}
+.mailBar .endMail{width:44px;background:#0e343843;border:1px solid #fffbef66}
+.mailBar .faces{display:flex;position:absolute;left:50%;transform:translateX(-50%);background:#03171f54;box-shadow:inset 0 0 0 1px #dbe7e72d;padding:4px;border-radius:50px}
+.mailBar .faces button{min-height:39px;font-size:.98rem;padding:0 19px;color:#fffcf4e6}
+.faces button[aria-pressed=true]{background:#fffbed;color:var(--slate);font-weight:700}
+.mailBar button:hover:not([aria-pressed=true]),.mailTray button:hover:not(.saveMail,.mailMenu button),.mailSelect:hover{background:#fff2}
+.mailBody{display:flex;align-items:flex-start;gap:clamp(20px,2vw,36px)}
+.mailMain{position:relative;width:var(--card);max-width:100%}
+.mailRoom.editing .mailMain{width:min(var(--card),calc(100vw - 440px - 2 * var(--shell)))}
+.mailStage{position:relative;width:100%;aspect-ratio:1.5;perspective:2300px}
+.mailRoom button.mailFlip{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .74s cubic-bezier(.23,.7,.17,1),opacity .35s;opacity:0;box-shadow:0 25px 50px -14px #00192391,0 6px 12px #0018224d;cursor:pointer}
+.mailRoom.issued .mailFlip{opacity:1}
+.mailRoom.reverse .mailFlip{transform:rotateY(180deg)}
+.mailFlip canvas{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f7efdc;border-radius:2px}
+.cardBack{transform:rotateY(180deg)}
+.mailLoad{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:10px 16px;font-size:1rem}
+.mailTray{position:relative;justify-content:space-between;gap:10px;margin-top:var(--space)}
+.mailMeta,.mailActions{gap:9px}
+.mailMeta{min-width:0}
+.mailWhere,.mailSelect{gap:8px;justify-content:flex-start;position:relative;font-weight:500;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+.mailWhere{padding-left:2px}
+.mailSelect{padding:0 14px 0 11px}
+.mailSelect span{overflow:hidden;text-overflow:ellipsis}
+.mailSelect .i:last-child{width:17px}
+.mailSelect select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;color:var(--ink);font-size:16px}
+.mailSelect:focus-within{outline:2px solid var(--gold)}
+.mailActions button,.mailSelect,.mailTitle{background:#03131826;box-shadow:inset 0 0 0 1px #fff9e16b}
+.mailTray .mailTitle{width:44px;min-width:44px;position:relative}
+.mailTray .mailTitle[aria-pressed=false]::after{content:'';width:1px;height:22px;position:absolute;background:currentColor;transform:rotate(45deg)}
+.mailTray .mailActions button{padding:0 19px}
+.mailTray .mailActions .saveMail{background:#ffcc76;color:#10383d;font-weight:700;border:none;padding-inline:23px}
+.mailTray .saveMail:hover{background:#ffdb96}
+.mailState{height:31px;line-height:1.5;text-align:center;margin-top:9px;font-size:.91rem;color:#fff7e0}
+.mailMenu{position:absolute;z-index:8;bottom:calc(100% + 11px);right:0;padding:8px;width:238px;background:#fffcf3;color:var(--slate);border-radius:13px;box-shadow:0 10px 50px #001b2854}
+.mailMenu>div{font-size:.88rem;padding:9px 12px 11px;color:#4c6366;border-bottom:1px solid #113b441c;margin-bottom:3px}
+.mailMenu button{width:100%;padding:0 11px;justify-content:flex-start;gap:12px;border-radius:6px}
+.mailMenu button:hover{background:#19384612}
+.mailPanel{width:clamp(345px,27vw,410px);padding:24px 26px 26px;color:var(--ink);background:#fdf9ee;border-radius:10px;box-shadow:0 20px 46px #021b2424;animation:mailshow .28s ease-out}
+@keyframes mailshow{from{opacity:0;transform:translateY(6px)}}
+.panelHeading,.messageTop,.messageBase{justify-content:space-between}
+.panelHeading{margin-bottom:17px}
+.panelHeading h3{font:700 1.23rem/1.5 var(--book);letter-spacing:-.04em}
+.panelHeading button{width:34px;height:34px;justify-content:center;margin-right:-5px}
+.mailNames{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.mailPanel label,.stampStrip legend{font-size:.9rem;font-weight:700}
+.mailPanel input,.mailPanel textarea{display:block;min-width:0;width:100%;font-size:1rem;font-weight:400;color:#204458;border:0;outline:0;background:none;border-radius:0;resize:none}
+.mailPanel input{border-bottom:1px solid #58727070;padding:7px 0;height:42px}
+.mailPanel input:focus{border-color:#004d53}
+.messageTop{margin:20px 0 8px}
+.resetMessage{font-size:.86rem;color:#496669;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#96a8a2}
+.mailPanel textarea{background:#fffefa;line-height:1.58;padding:10px 12px;border:1px solid #163f4433;border-radius:6px}
+.mailPanel textarea:focus{border-color:#176366}
+.messageBase{font-size:.8rem;color:#496263;line-height:1.5;margin-top:5px}
+.stampStrip{margin:13px 0 21px;padding:0;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.stampStrip legend{padding:0;margin:0 0 7px}
+.stampStrip button{flex-direction:column;gap:7px;font-size:.86rem;line-height:1.3}
+.stampStrip img{width:100%;border:4px solid #fffef9;aspect-ratio:.8;object-fit:cover;box-shadow:0 1px 5px #163f4430;transition:transform .2s}
+.stampStrip button:hover img{transform:translateY(-3px)}
+.stampStrip [aria-pressed=true]{color:#9e3d26;font-weight:700}
+.stampStrip [aria-pressed=true] img{outline:2px solid #bd5638;outline-offset:1px}
+.finishMail{justify-content:center;width:100%;background:#16494b;color:#fffdf4;border-radius:26px;min-height:45px;font-size:1rem}
+.finishMail:hover{background:#256260}
+@media(min-width:950px) and (max-width:1130px){
+ .mailRoom.editing .mailMain{width:calc(100vw - 2 * var(--shell) - 375px)}
+ .editing .mailTray .mailActions button{padding-inline:13px}
+}
+@media(max-width:949px){
+ .mailBody{display:block}
+ .mailRoom.editing .mailMain{width:var(--card)}
+ .mailPanel{width:min(var(--card),100%);margin:0 auto;margin-bottom:env(safe-area-inset-bottom)}
+ .stampStrip{grid-template-columns:repeat(4,minmax(0,75px));justify-content:space-between;gap:12px}
+ .editing .mailState:empty{height:10px}
+ .mailRoom.editing .writeMail{display:none}
+ .mailPanel textarea{height:109px}
+ .mailRoom.editing .mailBar{margin-bottom:16px}
+}
+@media(max-width:610px){
+ .mailRoom{--space:19px}
+ .mailBar .backBook{font-size:.91rem;padding:0;gap:5px}
+ .mailBar .endMail{min-height:38px;width:38px}
+ .mailBar .faces button{min-height:36px;font-size:.93rem;padding:0 16px}
+ .faces .i{display:none}
+ .mailTray{flex-direction:column;gap:14px;margin-top:14px}
+ .mailTray .mailMeta,.mailTray .mailActions{width:100%;justify-content:space-between}
+ .mailTray .mailWhere,.mailTray .mailSelect{font-size:.94rem}
+ .mailTray .mailWhere{min-height:41px}
+ .mailTray .mailTitle{min-height:41px;min-width:41px;width:41px}
+ .mailTray .mailActions button{flex:1;gap:6px;font-size:.94rem;padding-inline:11px}
+ .mailTray .mailActions .writeMail{flex:1.42}
+ .mailTray .mailActions .saveMail{padding-inline:12px}
+ .mailPanel{padding:16px 18px 20px}
+ .mailPanel label,.stampStrip legend{font-size:.9rem}
+ .mailPanel .panelHeading{margin-bottom:11px}
+ .panelHeading h3{font-size:1.11rem}
+ .messageTop{margin-top:14px}
+ .stampStrip{margin:8px 0 18px;gap:11px}
+ .mailMenu{bottom:55px}
+ .mailState{font-size:.86rem}
+ .startMail{padding:8px 11px;font-size:.88rem}
+ .titleRow h3{font-size:1rem}
+ .mailRoom.editing .mailTray{flex-direction:row;margin-top:10px}
+ .mailRoom.editing .mailTray .mailActions{width:auto}
+ .mailRoom.editing .mailTray .saveMail{padding-inline:12px}
+ .mailRoom.editing .mailTray .keepMail{display:none}
+ .mailRoom.editing .mailState{height:auto}
+}
+@media(max-width:355px){.mailRoom .mailBar button{font-size:.88rem}.mailTray .mailActions button{padding-inline:7px}.mailActions .i{width:17px}}
+@media(max-height:740px) and (min-width:950px){
+ .mailRoom{--space:13px;--card:min(935px,calc(100vw - 2 * var(--shell) - 4px),max(525px,calc((100dvh - 188px)*1.5)))}
+ .mailPanel{padding:14px 18px}
+ .mailPanel textarea{height:95px}
+ .stampStrip{grid-template-columns:repeat(4,57px);justify-content:space-between;margin:6px 0 14px}
+ .panelHeading{margin-bottom:5px}.messageTop{margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){.mailRoom .mailFlip,.mailRoom .mailPanel{transition:none!important;animation:none!important}}
+.memories .memory{padding:7px;background:#fffaf0;box-shadow:0 2px 13px #0b262b24;position:relative}
+.memories .memory .mailLogo{position:absolute;top:11%;left:6.5%;width:27%;filter:drop-shadow(0 1px 3px #02141dcc);transform:rotate(-4deg)}
+.memories .memory span{position:absolute;right:7%;bottom:10%;font:700 clamp(.82rem,1.2vw,1.03rem)/1.35 var(--book);color:#fffef5;text-shadow:0 1px 5px #071e29,0 0 10px #071e2980;margin:0}
+.memories .memory .postImage:after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,transparent 61%,#06222d9a)}

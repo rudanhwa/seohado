@@ -1,0 +1,66 @@
+body[data-scene=street]{background:#082734;--top:clamp(70px,10svh,110px)}
+.streetSky,.streetSky img,.streetSky canvas,.roadShade,.roadTop,.locMap,.roadNav,.roadTools,.joinWalk{position:absolute}
+.streetSky,.roadShade{inset:0}
+.streetSky{overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.streetSky:active{cursor:grabbing}
+.streetSky img,.streetSky canvas{inset:0;object-fit:cover;width:100%;height:100%;max-width:none;pointer-events:none}
+.streetSky canvas{opacity:0}
+.streetSky canvas.shown{opacity:1}
+.roadShade{pointer-events:none;background:linear-gradient(#001b32a6 0%,#00223451 18%,transparent 35%,transparent 62%,#061b29a3 100%),linear-gradient(130deg,#00353770,transparent 30%)}
+.roadTop{left:var(--pad);top:calc(var(--top) + 2vh + env(safe-area-inset-top));right:var(--pad);display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:26px}
+.roadTop button,.joinWalk{padding:10px 17px;border:1px solid #fff9;background:#102f39a6;border-radius:40px;display:flex;align-items:center;font-size:.93rem;gap:9px;backdrop-filter:blur(14px)}
+.roadTop .roadIndex{justify-self:end}
+.roadTop button:hover,.joinWalk:hover{background:#073f47;color:white}
+.roadTop button .i,.joinWalk .i{width:18px}
+.roadTop h1{font:400 clamp(1.7rem,2.4vw,2.8rem)/1.45 var(--book);letter-spacing:-.055em}
+.streetTitle{text-shadow:0 1px 10px #002330ad}
+.streetTitle p{display:flex;align-items:center;font-size:.89rem;gap:12px}
+.streetTitle i{width:1px;height:13px;background:#fffb}
+.locMap{left:var(--pad);bottom:calc(4.9svh + env(safe-area-inset-bottom));width:clamp(270px,23vw,445px);height:clamp(162px,20svh,250px);background:#036277;overflow:hidden;border-radius:14px;border:3px solid #fffef3;box-shadow:0 3px 23px #00142460}
+.roadPlot{position:absolute;width:1536px;height:1024px;transform-origin:0 0;background:url('assets/air.webp') no-repeat;background-size:100% 100%}
+.roadPlot:before{content:'';position:absolute;inset:0;background:#001d293b}
+.roadPlot svg{width:100%;height:100%;position:absolute;pointer-events:none}
+.geoPin,.ray{width:42px;height:42px;position:absolute;display:grid;place-items:center;margin:-21px 0 0 -21px}
+.geoPin{transform:scale(var(--inv));z-index:1}
+.geoPin i{height:13px;width:13px;border:3px solid white;border-radius:50%;background:#008de3;box-shadow:0 1px 6px #02242a}
+.geoPin.is360 i{background:#ffb129;width:17px;height:17px}
+.geoPin:hover i{transform:scale(1.35)}
+.geoPin[aria-current]{opacity:0;pointer-events:none}
+.ray{z-index:2;pointer-events:none}
+.ray b{width:22px;height:22px;border:3px solid white;background:#ff5627;box-shadow:0 1px 10px #032c47aa;border-radius:50%;transform:scale(var(--inv));position:relative}
+.ray b:before{content:'';top:-47px;left:-24px;position:absolute;width:64px;height:44px;background:linear-gradient(transparent,#ffdd94dd 78%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.ray b:after{content:'';position:absolute;top:-15px;left:1px;width:14px;height:12px;clip-path:polygon(0 78%,50% 0,100% 78%);background:white}
+.plotTag,.togglePlot{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center}
+.plotTag{bottom:7px;left:8px;background:#07373cda;border-radius:6px;padding:4px 10px;font-size:.81rem;pointer-events:none}
+.togglePlot{right:8px;top:8px;width:38px;height:38px;border-radius:8px;background:#fffef6;color:#0c444c}
+.locMap.big{width:min(56vw,1060px);height:min(55vh,680px);z-index:3}
+.roadNav{left:50%;bottom:calc(6svh + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:20px;text-shadow:0 1px 8px #00293399}
+.goOn{display:grid;justify-items:center;gap:8px;filter:drop-shadow(0 1px 4px #0025347d);font-weight:700;font-size:1.07rem}
+.goOn svg{width:86px;transition:transform .2s}.goOn:hover svg{transform:translateY(-7px)}
+.roadTools{right:var(--pad);display:grid;justify-items:center;gap:10px;bottom:calc(5svh + 66px + env(safe-area-inset-bottom))}
+.roadTools button{display:grid;place-items:center;width:45px;height:45px}
+.roadTools>div,.realign{border-radius:29px;background:#072c38ad;backdrop-filter:blur(12px);border:1px solid #fff8}
+.farther{border-top:1px solid #fff7}
+.joinWalk{right:var(--pad);bottom:calc(5svh + env(safe-area-inset-bottom));color:#123c40;background:#fffdf2;font-weight:700}
+@media(max-width:900px) and (min-width:751px){.locMap{width:225px;height:152px}.roadNav{left:55%}.roadTop{gap:17px}}
+@media(max-width:750px) and (min-height:521px){
+ body[data-scene=street]{--top:112px}
+ .roadTop{top:calc(var(--top) + env(safe-area-inset-top) + .5vh);grid-template-columns:1fr 1fr;gap:12px}
+ .roadTop button,.joinWalk{font-size:.84rem;padding:7px 11px;justify-self:start;gap:5px}
+ .roadTop .streetTitle{grid-row:2;grid-column:1 / -1}
+ .streetTitle h1{font-size:1.55rem}.streetTitle p{font-size:.8rem}
+ .locMap{bottom:calc(2.9svh + env(safe-area-inset-bottom));width:49%;height:clamp(106px,16vh,173px);border-width:2px;border-radius:9px}
+ .locMap.big{width:89vw;height:45vh}
+ .togglePlot{top:6px;right:6px;width:33px;height:33px}
+ .plotTag{bottom:4px;left:4px;font-size:.73rem;padding:3px 6px}
+ .roadTools{bottom:calc(3svh + 51px + env(safe-area-inset-bottom));gap:8px;display:flex}
+ .roadTools>div{display:flex}.farther{border-top:0;border-left:1px solid #fff4}
+ .roadTools button{width:36px;height:37px}
+ .street .sides{top:49%}.roadNav{bottom:calc(8svh + clamp(106px,16vh,173px) + env(safe-area-inset-bottom));gap:9px;white-space:nowrap}
+ .goOn{font-size:.95rem}.goOn svg{width:63px}
+ .roadNav .lookHint{font-size:.82rem}
+ .joinWalk{bottom:calc(3svh + env(safe-area-inset-bottom));min-width:117px;justify-content:center}
+}
+@media(max-height:671px){.roadTools{bottom:calc(3svh + 48px + env(safe-area-inset-bottom));display:flex}.roadTools>div{display:flex}.farther{border-top:0;border-left:1px solid #fff4}.roadTools button{width:33px;height:34px}.roadNav{gap:4px}.street .lookHint{display:none}.goOn svg{width:53px}.roadTop .streetTitle{display:flex;gap:13px}.streetTitle h1{font-size:1.2rem}.roadTop{gap:6px}.roadTop .streetTitle p{font-size:.78rem;gap:6px}.streetTitle i{display:none}}
+@media(max-height:520px){body[data-scene=street]{--top:54px}.roadTop{top:58px}.locMap{height:110px;width:24%;bottom:10px}.roadTop button,.joinWalk{padding:6px 10px;font-size:.8rem}.roadTools{display:none}.roadTop .streetTitle p{display:none}.roadNav{bottom:13px}.goOn{font-size:.86rem}.plotTag{font-size:.71rem}.togglePlot{height:30px;width:30px}.street .sides{top:47%}}
+

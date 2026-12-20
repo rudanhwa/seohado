@@ -1,0 +1,48 @@
+body:not(.shoot) #view.walk #scene,.shoot .streetSky{display:none}
+.shoot #scene{display:block;inset:0;mask-image:none}
+.walk .scrim{background:linear-gradient(180deg,#021928af,transparent 27%,transparent 55%,#01152177 76%,#001827e0)}
+.streetSky .departing{will-change:opacity}
+.streetSky[aria-busy=true]{cursor:progress}
+.streetSky[aria-busy=true]::after{content:"";position:absolute;top:0;left:0;height:3px;background:#ffc16d;animation:approach 1.8s .25s ease both}
+@keyframes approach{0%{width:0}100%{width:96%}}
+.retryPano{position:absolute;top:45%;left:50%;transform:translateX(-50%);background:#113e42ed;color:white;border-radius:30px;padding:12px 20px}
+@media(max-width:750px){
+ .walk .scrim{background:linear-gradient(180deg,#001729c9,transparent 30%,transparent 53%,#011a2a88 70%,#011a2aef)}
+}
+@media(prefers-reduced-motion:reduce){.streetSky[aria-busy=true]::after{animation:none}}
+.stepOff{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:200;pointer-events:auto}
+.bus .passing img{filter:contrast(1.03)}
+@media(max-width:440px){.street .roadShade{background:linear-gradient(180deg,#021423bb,transparent 34%,transparent 56%,#00172391 93%)}}
+
+/* A single continuous route control in either street interface. */
+.sides button{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.sides button:active{background:#043033d4;scale:.96}
+.stepControls,.paceIcon,.walkAlong,.seeHorse{display:flex;align-items:center;justify-content:center}
+.stepControls{flex-wrap:nowrap;gap:10px;white-space:nowrap;pointer-events:auto}
+.walkAlong,.seeHorse{position:relative;overflow:hidden;gap:9px;padding:11px 20px;min-height:43px;border-radius:40px;color:white;border:1px solid #fffa;background:#0e3037a6;backdrop-filter:blur(14px);font-size:.95rem;font-weight:500}
+.walkAlong:hover,.seeHorse:hover{background:#073e41e0}
+.stepControls .i{width:20px;height:20px}
+.stepControls .walkAlong.traveling{background:#143d42ed;color:#ffe7a2}
+.stepMeasure{--walked:0%;position:absolute;left:0;bottom:0;height:3px;background:#ffcc61;width:var(--walked)}
+.seeHorse[hidden]{display:none}
+.directions .stepControls{padding-bottom:3px}
+.roadNav{gap:10px}
+.roadNav .stepNote{font-size:.85rem;white-space:nowrap}
+.walk .where h1{overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .stepControls{gap:5px}
+ .walkAlong,.seeHorse{padding:8px 14px;font-size:.88rem;min-height:39px;gap:6px}
+ .stepControls .i{width:17px;height:17px}
+}
+@media(max-width:750px) and (min-height:521px){
+ .directions .stepControls{padding:0;margin-top:2px}
+ .walk .where{margin-bottom:10px}
+ .walk .fieldTools{bottom:125px}
+ .stepControls .walkAlong,.stepControls .seeHorse{font-size:.85rem;padding:6px 12px;min-height:36px}
+ .roadNav .stepNote{font-size:.77rem}
+ .street .roadNav{bottom:calc(7svh + clamp(106px,16vh,173px) + env(safe-area-inset-bottom));gap:6px}
+}
+@media(max-width:380px){.stepControls .walkAlong,.stepControls .seeHorse{font-size:.81rem;padding:6px 9px;gap:4px}}
+@media(max-height:520px){.stepControls .walkAlong,.stepControls .seeHorse{padding:4px 10px;font-size:.8rem;min-height:32px}.roadNav .lookHint{display:none}.walk .where h1{font-size:1.38rem}.walk .directions{gap:0}.roadNav{bottom:14px}.directions .stepControls{padding-bottom:0}}
+@media(max-height:650px) and (max-width:750px) and (min-height:521px){.walk .fieldTools{bottom:108px}.walk .where{margin-bottom:3px}.walk .where h1{font-size:1.65rem}.street .roadNav{bottom:calc(5svh + clamp(106px,16vh,173px))}}
+

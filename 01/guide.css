@@ -1,0 +1,48 @@
+body[data-scene=guide]{overflow:auto;background:#faf8ee;color:#123d40;--top:clamp(72px,9.8svh,110px)}
+body[data-scene=guide] #top{border-bottom:1px solid #184d4f23}
+body[data-scene=guide] .album em{background:#164748;color:white}
+#view.guide{height:auto;min-height:100dvh;overflow:visible;padding:calc(var(--top) + env(safe-area-inset-top)) 0 max(7vh,48px)}
+.fieldGuide{width:87.5%;max-width:1580px;margin:0 auto}
+.guideHead,.guideHead>div,.guideLinks,.photoNav,.photoNav a,.guideShelf a,.guideLoc,.guideLinks button{display:flex;align-items:center}
+.guideHead{justify-content:space-between;gap:16px;margin:clamp(25px,4.5vh,70px) 0 clamp(21px,3.5vh,59px)}
+.guideHead h1{font:400 clamp(2.2rem,3.15vw,4.4rem)/1.4 var(--book);letter-spacing:-.08em}
+.guideHead>div{padding:3px;border:1px solid #224e503b;border-radius:99px}
+.guideHead a{padding:9px 26px;white-space:nowrap;border-radius:30px}
+.guideHead a[aria-current]{background:#0e5351;color:white;font-weight:700}
+.guideSpread{display:grid;grid-template-columns:55% minmax(0,1fr);gap:5.8%;align-items:center}
+.spreadPhoto{position:relative;height:clamp(370px,49vh,640px);overflow:hidden;border-radius:4px}
+.spreadPhoto img{object-fit:cover;width:100%;height:100%;animation:reveal .46s ease-out}
+.photoNav{position:absolute;bottom:20px;right:22px;gap:7px;border-radius:40px;color:white;background:#0525289e;backdrop-filter:blur(13px)}
+.photoNav a{width:45px;height:45px;justify-content:center}
+.photoNav a:hover{color:var(--gold)}
+.photoNav span{font:400 .86rem/1.4 Arial,sans-serif;letter-spacing:.08em}
+.spreadText{padding:12px 0;animation:rise .44s ease-out}
+.guideLoc{font-size:.94rem;letter-spacing:.07em;gap:9px;color:#336d6a}
+.guideLoc i{border-radius:50%;width:9px;height:9px;background:#ea7046}
+.spreadText h2{font:400 clamp(2.4rem,3.9vw,4.9rem)/1.35 var(--book);letter-spacing:-.08em;margin:1.5vh 0 2.6vh}
+.spreadText h3{font:700 clamp(1.1rem,1.45vw,1.6rem)/1.6 var(--book);letter-spacing:-.05em}
+.spreadText p{font-size:clamp(1rem,1.12vw,1.3rem);line-height:1.95;color:#415b59;margin:10px 0 clamp(24px,4vh,58px);max-width:34em}
+.guideLinks{gap:15px;flex-wrap:wrap}
+.guideLinks button{gap:9px;background:#114f50;color:white;font-weight:700;font-size:.98rem;padding:13px 20px;border-radius:50px}
+.guideLinks button+button{background:none;color:#133f46;font-weight:400;padding:10px 5px;border-radius:0;border-bottom:1px solid}
+.guideLinks button:hover{color:#0e4646;background:#ffd075}
+.guideLinks button .i{width:19px}
+.guideShelf{margin-top:clamp(29px,5vh,74px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.9vw}
+.guideShelf a{border-top:1px solid #173f433c;padding:18px 0;gap:7%;font-size:clamp(1rem,1.23vw,1.4rem);position:relative}
+.guideShelf img{width:34%;aspect-ratio:1.45;object-fit:cover;border-radius:2px}
+.guideShelf a[aria-current],.guideShelf a:hover{border-color:#0b474a;font-weight:700}
+.guideShelf a[aria-current]:before{content:'';position:absolute;height:3px;background:#0e5553;inset:-1px 0 auto}
+@media(max-width:1030px){.fieldGuide{width:91%}.guideSpread{grid-template-columns:49% 1fr;gap:4%}.spreadText h2{font-size:2.3rem}.guideLinks{gap:10px}.guideLinks button{font-size:.9rem;padding:10px 13px}.spreadText p{font-size:.96rem}}
+@media(max-width:750px){
+ body[data-scene=guide]{--top:112px}
+ .fieldGuide{width:89%}.guideHead{gap:6px;margin:20px 0}.guideHead h1{font-size:clamp(1.4rem,5.7vw,2rem);white-space:nowrap}
+ .guideHead a{font-size:.88rem;padding:6px 12px}.guideSpread{display:block}.spreadPhoto{height:clamp(194px,55vw,345px)}.spreadText{padding:22px 0 0}
+ .guideLoc{font-size:.83rem}.spreadText h2{font-size:1.96rem;margin:5px 0 14px}.spreadText h3{font-size:1.05rem}
+ .spreadText p{margin:5px 0 19px;line-height:1.78;word-break:normal}
+ .photoNav{bottom:10px;right:10px;gap:1px}.photoNav a{width:38px;height:38px}.photoNav span{font-size:.8rem}
+ .guideShelf{grid-template-columns:1fr 1fr;gap:0 5%}.guideShelf a{font-size:.91rem;padding:14px 0;letter-spacing:-.04em}.guideShelf img{aspect-ratio:1.12}
+}
+@media(max-width:369px){.guideHead a{padding:5px 9px}.guideHead h1{font-size:1.3rem}.guideLinks button{font-size:.83rem;padding:9px}.guideLinks{gap:7px}}
+@media(max-height:520px){body[data-scene=guide]{--top:58px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
